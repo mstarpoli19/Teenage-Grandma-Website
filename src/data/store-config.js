@@ -1,15 +1,15 @@
 export const storeConfig = {
-  brandName: "Teenage Grandma",
+  brandName: "Teenage Grandma's Closet",
   brandSlug: "teenagegrandma",
   footerText: "Teenage Grandma | Curated vintage-inspired essentials",
   microcopy: [
     "Sweet like strawberry, cozy like knitwear",
     "Fresh drop, vintage soul",
-    "Soft layers, sharp details, made for everyday wear"
+    "Get drop alerts, event updates, and a little something special now and then"
   ],
   hero: {
-    eyebrow: "Drop 02",
-    title: "Vintage boutique energy for your everyday rotation.",
+    eyebrow: "",
+    title: "New Drop Every Tuesday at 6pm Eastern!",
     body: "Playful silhouettes, soft textures, and clean staples for repeat wear.",
     image: "/public/brand/hero.svg"
   },

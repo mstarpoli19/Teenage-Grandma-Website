@@ -13,7 +13,6 @@ const state = {
   cart: [],
   autoAssets: {
     heroImage: "",
-    lookbook: [],
     backgroundImage: ""
   },
   shopFilters: {
@@ -28,14 +27,6 @@ const state = {
 
 function heroImageUrl() {
   return state.autoAssets.heroImage || storeConfig.hero.image;
-}
-
-function lookbookImages() {
-  if (Array.isArray(state.autoAssets.lookbook) && state.autoAssets.lookbook.length > 0) {
-    return state.autoAssets.lookbook;
-  }
-
-  return storeConfig.lookbook;
 }
 
 function applyThemeBackground() {
@@ -208,11 +199,10 @@ function headerTemplate() {
           </button>
 
           <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-            ${navLink("/shop", "Shop")}
-            ${navLink("/lookbook", "Lookbook")}
+            ${navLink("/grandma", "Grandma")}
+            ${navLink("/grandpa", "Grandpa")}
             ${navLink("/about", "About")}
             ${navLink("/contact", "Contact")}
-            ${navLink("/size-guide", "Size Guide")}
             ${navLink("/shipping-returns", "Shipping & Returns")}
           </nav>
         </div>
@@ -220,8 +210,25 @@ function headerTemplate() {
         <a href="/" class="brand" data-link>${storeConfig.brandName}</a>
 
         <div class="header-right">
-          <button class="cart-button" id="openCart" aria-haspopup="dialog" aria-controls="miniCart">
-            Cart <span class="cart-badge" id="cartCount">0</span>
+          <button
+            class="cart-button cart-icon-button"
+            id="openCart"
+            aria-label="Open cart"
+            aria-haspopup="dialog"
+            aria-controls="miniCart"
+          >
+            <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 5h2l2.1 10.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H7.2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="10" cy="19" r="1.6" fill="currentColor" />
+              <circle cx="17" cy="19" r="1.6" fill="currentColor" />
+            </svg>
           </button>
         </div>
       </div>
@@ -235,7 +242,6 @@ function footerTemplate() {
       <div class="container footer-grid">
         <p>${storeConfig.footerText}</p>
         <div class="footer-links">
-          <a href="/size-guide" data-link>Size Guide</a>
           <a href="/shipping-returns" data-link>Shipping & Returns</a>
           <a href="/policies/privacy" data-link>Privacy</a>
           <a href="/policies/terms" data-link>Terms</a>
@@ -265,19 +271,21 @@ function homePage() {
 
   return `
     <section class="hero section">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">${escapeHtml(storeConfig.hero.eyebrow)}</p>
-          <h1>${escapeHtml(storeConfig.hero.title)}</h1>
-          <p>${escapeHtml(storeConfig.hero.body)}</p>
-          <p class="microcopy">${escapeHtml(storeConfig.microcopy[0])}</p>
-          <div class="hero-actions">
-            <a href="/shop" class="btn btn-primary" data-link>Shop the Drop</a>
-            <a href="/lookbook" class="btn btn-secondary" data-link>See the Lookbook</a>
-          </div>
+      <div class="container character-hero">
+        <div class="character-hero-head">
+          <h1 class="hero-announcement script-cursive">${escapeHtml(storeConfig.hero.title)}</h1>
         </div>
-        <div class="hero-image-wrap">
-          <img src="${heroImageUrl()}" alt="${storeConfig.brandName} collection preview" />
+
+        <div class="character-grid">
+          <a class="character-tile character-grandma" href="/grandma" data-link aria-label="Open grandma page">
+            <img src="/public/brand/portraits/woman.png" alt="Grandma illustration" />
+            <span class="heart-label">Grandma</span>
+          </a>
+
+          <a class="character-tile character-grandpa" href="/grandpa" data-link aria-label="Open grandpa page">
+            <img src="/public/brand/portraits/man.png" alt="Grandpa illustration" />
+            <span class="heart-label">Grandpa</span>
+          </a>
         </div>
       </div>
     </section>
@@ -292,7 +300,7 @@ function homePage() {
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section">
       <div class="container story-grid">
         <div>
           <h2>Built for easy, repeat outfits.</h2>
@@ -300,14 +308,17 @@ function homePage() {
           <p>${escapeHtml(storeConfig.about.founder)}</p>
           <a href="/about" class="btn btn-secondary" data-link>Read Our Story</a>
         </div>
-        <img src="${storeConfig.about.image}" alt="Founder portrait placeholder" />
+        <div class="founder-wrap">
+          <p class="founder-label script-cursive">Founder</p>
+          <img class="founder-photo" src="/public/about/founder-photo.jpg" alt="Founder photo" />
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container newsletter">
-        <h2>Join The Newsletter</h2>
-        <p>${escapeHtml(storeConfig.microcopy[2])}</p>
+        <h2 class="script-cursive">Join The Newsletter</h2>
+        <p class="script-cursive subtitle-small">${escapeHtml(storeConfig.microcopy[2])}</p>
         <form id="newsletterForm" class="inline-form">
           <input type="email" name="email" placeholder="Email address" required />
           <button type="submit">Notify Me</button>
@@ -385,7 +396,6 @@ function shopPage() {
       <div class="container">
         <div class="section-head">
           <h1>Shop</h1>
-          <p>Sweet like strawberry, cozy like knitwear.</p>
         </div>
 
         <form id="shopFilters" class="filters-grid" aria-label="Product filters">
@@ -682,46 +692,10 @@ function aboutPage() {
           <p>${escapeHtml(storeConfig.about.intro)}</p>
           <p>${escapeHtml(storeConfig.about.founder)}</p>
         </div>
-        <img src="${storeConfig.about.image}" alt="Founder placeholder" />
-      </div>
-    </section>
-  `;
-}
-
-function lookbookPage() {
-  return `
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h1>Lookbook</h1>
-          <p>Styled snapshots for this drop.</p>
+        <div class="founder-wrap">
+          <p class="founder-label script-cursive">Founder</p>
+          <img class="founder-photo" src="/public/about/founder-photo.jpg" alt="Founder photo" />
         </div>
-        <div class="lookbook-grid">
-          ${lookbookImages()
-            .map((image, index) => `<img src="${image}" alt="Lookbook frame ${index + 1}" loading="lazy" />`)
-            .join("")}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function sizeGuidePage() {
-  return `
-    <section class="section">
-      <div class="container prose">
-        <h1>Size Guide</h1>
-        <p>Most pieces fit true to size with a relaxed vintage silhouette.</p>
-        <table class="size-table">
-          <thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead>
-          <tbody>
-            <tr><td>XS</td><td>31-32"</td><td>24-25"</td><td>34-35"</td></tr>
-            <tr><td>S</td><td>33-34"</td><td>26-27"</td><td>36-37"</td></tr>
-            <tr><td>M</td><td>35-36"</td><td>28-29"</td><td>38-39"</td></tr>
-            <tr><td>L</td><td>37-39"</td><td>30-32"</td><td>40-42"</td></tr>
-            <tr><td>XL</td><td>40-42"</td><td>33-35"</td><td>43-45"</td></tr>
-          </tbody>
-        </table>
       </div>
     </section>
   `;
@@ -758,6 +732,56 @@ function contactPage() {
   `;
 }
 
+function grandmaPage() {
+  const products = getActiveProducts().filter((product) => {
+    return (
+      product.tags.includes("cozy") ||
+      product.tags.includes("knit") ||
+      product.tags.includes("romantic") ||
+      product.tags.includes("gift")
+    );
+  });
+
+  return `
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h1>Grandma Shop</h1>
+          <p class="${VINTAGE_TAGLINE_CLASS}">Soft layers, sweet details, vintage charm.</p>
+        </div>
+        <div class="product-grid">
+          ${products.length > 0 ? products.map(productCardTemplate).join("") : "<p>New pieces coming soon.</p>"}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function grandpaPage() {
+  const products = getActiveProducts().filter((product) => {
+    return (
+      product.tags.includes("denim") ||
+      product.tags.includes("basic") ||
+      product.tags.includes("everyday") ||
+      product.category === "Outerwear"
+    );
+  });
+
+  return `
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h1>Grandpa Shop</h1>
+          <p class="${VINTAGE_TAGLINE_CLASS}">Classic cuts, sturdy staples, easy fits.</p>
+        </div>
+        <div class="product-grid">
+          ${products.length > 0 ? products.map(productCardTemplate).join("") : "<p>New pieces coming soon.</p>"}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function privacyPage() {
   return `
     <section class="section">
@@ -787,7 +811,7 @@ function notFoundPage() {
     <section class="section">
       <div class="container empty-state">
         <h1>404</h1>
-        <p>That page drifted out of the lookbook.</p>
+        <p>That page could not be found.</p>
         <a href="/" class="btn btn-primary" data-link>Back Home</a>
       </div>
     </section>
@@ -867,7 +891,7 @@ function initGlobalEvents() {
       return;
     }
 
-    if (event.target.id === "openCart") {
+    if (event.target.closest("#openCart")) {
       openMiniCart();
       return;
     }
@@ -1025,10 +1049,10 @@ function routeContent(path) {
   if (path === "/checkout") return checkoutPage();
   if (path === "/checkout/confirm") return checkoutConfirmPage();
   if (path === "/about") return aboutPage();
-  if (path === "/lookbook") return lookbookPage();
-  if (path === "/size-guide") return sizeGuidePage();
   if (path === "/shipping-returns") return shippingReturnsPage();
   if (path === "/contact") return contactPage();
+  if (path === "/grandma") return grandmaPage();
+  if (path === "/grandpa") return grandpaPage();
   if (path === "/policies/privacy") return privacyPage();
   if (path === "/policies/terms") return termsPage();
 
@@ -1069,13 +1093,11 @@ async function loadAutoAssets() {
     const autoAssets = await response.json();
     state.autoAssets = {
       heroImage: autoAssets.heroImage || "",
-      lookbook: Array.isArray(autoAssets.lookbook) ? autoAssets.lookbook : [],
       backgroundImage: autoAssets.backgroundImage || ""
     };
   } catch {
     state.autoAssets = {
       heroImage: "",
-      lookbook: [],
       backgroundImage: ""
     };
   }
