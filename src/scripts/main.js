@@ -197,25 +197,33 @@ function headerTemplate() {
   return `
     <header class="site-header">
       <div class="container nav-row">
-        <a href="/" class="brand" data-link>
-          <span class="brand-logo">TG</span>
-          <span>${storeConfig.brandName}</span>
-        </a>
+        <div class="header-actions">
+          <button class="menu-toggle" id="navMenuToggle" aria-expanded="false" aria-controls="navLinks">
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="sr-only">Menu</span>
+          </button>
 
-        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
-          Menu
-        </button>
+          <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+            ${navLink("/shop", "Shop")}
+            ${navLink("/lookbook", "Lookbook")}
+            ${navLink("/about", "About")}
+            ${navLink("/contact", "Contact")}
+            ${navLink("/size-guide", "Size Guide")}
+            ${navLink("/shipping-returns", "Shipping & Returns")}
+          </nav>
+        </div>
 
-        <nav class="nav-links" id="navLinks">
-          ${navLink("/shop", "Shop")}
-          ${navLink("/lookbook", "Lookbook")}
-          ${navLink("/about", "About")}
-          ${navLink("/contact", "Contact")}
-        </nav>
+        <a href="/" class="brand" data-link>${storeConfig.brandName}</a>
 
-        <button class="cart-button" id="openCart" aria-haspopup="dialog" aria-controls="miniCart">
-          Cart <span class="cart-badge" id="cartCount">0</span>
-        </button>
+        <div class="header-right">
+          <button class="cart-button" id="openCart" aria-haspopup="dialog" aria-controls="miniCart">
+            Cart <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
       </div>
     </header>
   `;
@@ -885,12 +893,20 @@ function initGlobalEvents() {
       return;
     }
 
-    const menuToggle = event.target.closest("#menuToggle");
+    const menuToggle = event.target.closest("#navMenuToggle");
     if (menuToggle) {
       const nav = document.getElementById("navLinks");
       if (!nav) return;
       const isOpen = nav.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      return;
+    }
+
+    if (!event.target.closest(".header-actions")) {
+      const nav = document.getElementById("navLinks");
+      const menuToggleButton = document.getElementById("navMenuToggle");
+      if (nav) nav.classList.remove("open");
+      if (menuToggleButton) menuToggleButton.setAttribute("aria-expanded", "false");
     }
   });
 
