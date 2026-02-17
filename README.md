@@ -1,42 +1,83 @@
-# teenagegradma Storefront Starter
+# Teenage Grandma Storefront
 
-Lightweight starter website for your clothing brand. It is intentionally simple so you can change content fast.
+Single-page storefront with path routing, product catalog JSON, cart persistence, and mock checkout.
 
 ## Run locally
 
-1. Install deps once:
+1. Install dependencies:
    ```bash
    npm install
    ```
-2. Start site:
+2. Start dev server:
    ```bash
    npm start
    ```
 3. Open:
    `http://localhost:3000`
 
-## Edit brand content
+## Build / validation
 
-Main content lives in:
-- `src/data/store-config.js`
+```bash
+npm run build
+```
 
-Update these values:
-- Brand name
-- Hero headline/body/image
-- About text/image
-- Featured products
-- Categories
-- Footer text
+## Product + image workflow
 
-## File structure
+1. Drop product photos into folders like:
+   - `/public/products/<slug>/01.jpg`
+   - `/public/products/<slug>/02.png`
+2. Run:
+   ```bash
+   npm run gen:products
+   ```
+3. Edit product metadata in:
+   - `src/data/products.json`
+4. Done.
 
-- `index.html`: page structure
-- `src/styles/main.css`: design + responsive layout
-- `src/scripts/main.js`: rendering + interactivity
-- `src/data/store-config.js`: easy-edit placeholder content
-- `server.js`: simple local static server
+The generator will:
+- Add stub entries for new product folders.
+- Update each product `images[]` from files found in that folder (sorted order).
 
-## Notes
+## One-folder drop workflow (recommended)
 
-- Newsletter submit is a placeholder only (no backend yet).
-- All images are placeholders and can be swapped anytime.
+Use `content-drop/` if you want to only drop files and let scripts arrange them:
+
+- `content-drop/theme/`: hero/lookbook vibe images
+- `content-drop/backgrounds/`: optional site background photos
+- `content-drop/products/<slug>/`: product images per item
+
+Then run:
+
+```bash
+npm run sync:drop
+```
+
+This command copies images into `public/`, updates `src/data/auto-assets.json`, and runs `npm run gen:products`.
+
+Text still lives in:
+- `src/data/store-config.js` for brand/page copy
+- `src/data/products.json` for product names, prices, descriptions, sizes, colors
+
+## Routes
+
+- `/`
+- `/shop`
+- `/product/:slug`
+- `/cart`
+- `/checkout`
+- `/checkout/confirm`
+- `/about`
+- `/lookbook`
+- `/size-guide`
+- `/shipping-returns`
+- `/contact`
+- `/policies/privacy`
+- `/policies/terms`
+- Custom 404 view for unknown routes
+
+## Data + scripts
+
+- `src/data/products.json`: catalog source of truth
+- `src/data/store-config.js`: brand text and page media references
+- `scripts/generate-products.mjs`: product image sync helper
+- `scripts/build-check.mjs`: build-time sanity checks

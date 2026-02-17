@@ -14,25 +14,46 @@ const contentTypes = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
   ".ico": "image/x-icon"
 };
 
-function resolveFile(requestPath) {
-  const safePath = path.normalize(requestPath).replace(/^(\.\.[/\\])+/, "");
-  let filePath = path.join(rootDir, safePath);
+function safeJoin(requestPath) {
+  const safePath = path.normalize(requestPath).replace(/^([.][./\\])+/, "");
+  return path.join(rootDir, safePath);
+}
 
-  if (requestPath === "/" || requestPath === "") {
-    filePath = path.join(rootDir, "index.html");
-  }
+function readFileOrFallback(requestPath, callback) {
+  const normalizedPath = requestPath === "/" ? "/index.html" : requestPath;
+  const filePath = safeJoin(normalizedPath);
 
-  return filePath;
+  fs.readFile(filePath, (err, data) => {
+    if (!err) {
+      callback(null, filePath, data);
+      return;
+    }
+
+    const hasExtension = path.extname(normalizedPath) !== "";
+    if (hasExtension) {
+      callback(err);
+      return;
+    }
+
+    const indexPath = path.join(rootDir, "index.html");
+    fs.readFile(indexPath, (fallbackErr, fallbackData) => {
+      if (fallbackErr) {
+        callback(fallbackErr);
+        return;
+      }
+      callback(null, indexPath, fallbackData);
+    });
+  });
 }
 
 const server = http.createServer((req, res) => {
   const requestPath = req.url.split("?")[0];
-  const filePath = resolveFile(requestPath);
 
-  fs.readFile(filePath, (err, data) => {
+  readFileOrFallback(requestPath, (err, filePath, data) => {
     if (err) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=UTF-8" });
       res.end("Not found");
@@ -47,5 +68,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`teenagegradma starter running at http://localhost:${PORT}`);
+  console.log(`Teenage Grandma storefront running at http://localhost:${PORT}`);
 });

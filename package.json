@@ -1,7 +1,10 @@
 {
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "node scripts/build-check.mjs",
+    "gen:products": "node scripts/generate-products.mjs",
+    "sync:drop": "node scripts/sync-drop-assets.mjs"
   },
   "dependencies": {
     "git": "^0.1.5"

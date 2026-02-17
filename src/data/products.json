@@ -1,0 +1,170 @@
+[
+  {
+    "id": "tg-001",
+    "slug": "cherry-cardigan",
+    "name": "Cherry Cardigan",
+    "price": 78,
+    "currency": "USD",
+    "category": "Outerwear",
+    "tags": [
+      "featured",
+      "cozy",
+      "vintage"
+    ],
+    "description": "A soft knit cardigan with cherry-red buttons and a relaxed fit for layering.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Cherry",
+      "Cream"
+    ],
+    "images": [
+      "/public/products/cherry-cardigan/01.png"
+    ],
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": "tg-004",
+    "slug": "cozy-cloud-tee",
+    "name": "Cozy Cloud Tee",
+    "price": 36,
+    "currency": "USD",
+    "category": "Tops",
+    "tags": [
+      "basic",
+      "everyday"
+    ],
+    "description": "Ultra-soft everyday tee with a subtle vintage neckline.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Cream",
+      "Warm Gray"
+    ],
+    "images": [
+      "/public/products/cozy-cloud-tee/01.png"
+    ],
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": "tg-002",
+    "slug": "denim-dream-skirt",
+    "name": "Denim Dream Skirt",
+    "price": 64,
+    "currency": "USD",
+    "category": "Bottoms",
+    "tags": [
+      "denim",
+      "featured",
+      "vintage"
+    ],
+    "description": "Faded denim mini with a modern cut and vintage wash.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Faded Denim"
+    ],
+    "images": [
+      "/public/products/denim-dream-skirt/01.png"
+    ],
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": "tg-005",
+    "slug": "picnic-check-blouse",
+    "name": "Picnic Check Blouse",
+    "price": 58,
+    "currency": "USD",
+    "category": "Tops",
+    "tags": [
+      "gingham",
+      "romantic"
+    ],
+    "description": "Puff-sleeve blouse with a retro check pattern and modern silhouette.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Cherry",
+      "Soft Brown"
+    ],
+    "images": [
+      "/public/products/picnic-check-blouse/01.png"
+    ],
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": "tg-003",
+    "slug": "strawberry-knit-vest",
+    "name": "Strawberry Knit Vest",
+    "price": 52,
+    "currency": "USD",
+    "category": "Tops",
+    "tags": [
+      "knit",
+      "cute",
+      "layering"
+    ],
+    "description": "A cropped knit vest with strawberry-tone ribbing and lightweight texture.",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "colors": [
+      "Strawberry",
+      "Eggshell"
+    ],
+    "images": [
+      "/public/products/strawberry-knit-vest/01.png"
+    ],
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": "tg-006",
+    "slug": "sweetheart-socks",
+    "name": "Sweetheart Socks",
+    "price": 16,
+    "currency": "USD",
+    "category": "Accessories",
+    "tags": [
+      "gift",
+      "cozy"
+    ],
+    "description": "Ribbed ankle socks with a tiny heart stitch and plush feel.",
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Cream",
+      "Cherry"
+    ],
+    "images": [
+      "/public/products/sweetheart-socks/01.png"
+    ],
+    "featured": true,
+    "status": "active"
+  }
+]

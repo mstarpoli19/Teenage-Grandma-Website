@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6ef"/>
+      <stop offset="100%" stop-color="#f2e2d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect x="80" y="80" width="740" height="1040" rx="36" fill="#fff" opacity="0.7"/>
+  <text x="450" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#b5464f">teenage grandma</text>
+  <text x="450" y="600" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#6f5d53">drop image placeholder</text>
+</svg>
